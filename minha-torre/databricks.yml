@@ -35,14 +35,12 @@ resources:
             space_id: ${var.genie_space_id}
             permission: CAN_RUN
 
+# O workspace vem do perfil da CLI (--profile) ou de DATABRICKS_HOST.
+# sql_warehouse_id e genie_space_id vêm de BUNDLE_VAR_sql_warehouse_id e
+# BUNDLE_VAR_genie_space_id (ou de .databricks/bundle/default/variable-overrides.json,
+# fora do Git). O Genie nasce no bundle vertice: o id muda a cada workspace.
 targets:
   default:
     default: true
-    workspace:
-      host: https://dbc-905b97dc-9617.cloud.databricks.com
-
     variables:
-      sql_warehouse_id: 8cb12bbdb6c6f326
-      # O Genie nasce no bundle vertice: o id muda a cada workspace.
-      genie_space_id: 01f1ce7e8ab114e8b6ec6d2f1421e3a8
       genie_space_name: Farol · Diretoria

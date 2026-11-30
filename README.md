@@ -48,18 +48,24 @@ job vertice_farol (toda segunda às 6h)
 
 Pré-requisitos: um workspace Databricks (o Free Edition basta), a [Databricks CLI](https://docs.databricks.com/dev-tools/cli/) e o catálogo `lakehouse_vertice` com os schemas `bronze`, `silver` e `gold`.
 
-1. Ajuste `catalog` e `warehouse_id` em `databricks.yml` para o seu workspace.
-2. Coloque as chaves do data lake em `.databricks/bundle/dev/variable-overrides.json` (esse arquivo fica fora do Git):
+1. Se o seu catálogo tiver outro nome, ajuste `catalog` em `databricks.yml`.
+2. Endereços e chaves não ficam no repositório. Coloque-os em `.databricks/bundle/dev/variable-overrides.json` (esse arquivo fica fora do Git):
    ```json
-   { "s3_access_key_id": "...", "s3_secret_access_key": "..." }
+   {
+     "warehouse_id": "<id do seu SQL Warehouse>",
+     "s3_endpoint": "https://<projeto>.storage.supabase.co/storage/v1/s3",
+     "s3_access_key_id": "...",
+     "s3_secret_access_key": "..."
+   }
    ```
+   Ou exporte como variáveis de ambiente: `BUNDLE_VAR_warehouse_id`, `BUNDLE_VAR_s3_endpoint` e assim por diante.
 3. Implante e rode:
    ```bash
    databricks bundle deploy --profile <perfil>
    databricks bundle run vertice_farol --profile <perfil>
    databricks bundle deploy --profile <perfil>   # de novo, para o Genie achar as tabelas
    ```
-4. O app fica em `minha-torre/`, que é um bundle próprio. Veja o [README do app](minha-torre/README.md).
+4. O app fica em `minha-torre/`, que é um bundle próprio. Ele usa o workspace do seu perfil da CLI e lê `BUNDLE_VAR_sql_warehouse_id` e `BUNDLE_VAR_genie_space_id`. Veja o [README do app](minha-torre/README.md).
 
 ## Estrutura
 

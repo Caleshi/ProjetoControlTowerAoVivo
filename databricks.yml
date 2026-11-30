@@ -28,16 +28,17 @@ variables:
   catalog:
     description: Catálogo do Unity Catalog onde as três camadas moram (criado na noite 1)
     default: lakehouse_vertice
+  # Sem default: o id do warehouse e o endereço do data lake são do SEU workspace.
+  # Passe por variável de ambiente (BUNDLE_VAR_warehouse_id, BUNDLE_VAR_s3_endpoint)
+  # ou em .databricks/bundle/dev/variable-overrides.json, que fica fora do Git.
   warehouse_id:
     description: SQL Warehouse serverless que executa as tarefas SQL
-    default: 8cb12bbdb6c6f326
 
-  # O data lake da noite 2 (Supabase Storage, protocolo S3). Endereço e região
-  # não são segredo; as duas chaves são. Elas NÃO têm default: o valor fica em
-  # .databricks/bundle/dev/variable-overrides.json, que o .gitignore deixa fora do Git.
+  # O data lake da noite 2 (Supabase Storage, protocolo S3). Endereço e chaves
+  # NÃO têm default: o valor fica em .databricks/bundle/dev/variable-overrides.json
+  # (fora do Git) ou em BUNDLE_VAR_s3_endpoint e afins.
   s3_endpoint:
-    description: Endereço S3 do Supabase Storage
-    default: https://xqdzgjrdcimcagvxzwuo.storage.supabase.co/storage/v1/s3
+    description: Endereço S3 do Supabase Storage (https://<projeto>.storage.supabase.co/storage/v1/s3)
   s3_regiao:
     description: Região do Supabase Storage
     default: us-east-1
